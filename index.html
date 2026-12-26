@@ -1,24 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Soitin</title>
-<style>html,body{margin:0;height:100%;background:#000}iframe{width:100%;height:100%;border:0;display:block}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Soitin</title>
+  <style>
+    html, body, iframe {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000;
+      overflow: hidden;
+    }
+  </style>
 </head>
 <body>
-<script>
-  const id = new URLSearchParams(location.search).get("v") || "";
-  if (/^[A-Za-z0-9_-]{11}$/.test(id)) {
-    const frame = document.createElement("iframe");
-    frame.title = "YouTube-soitin";
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    frame.allowFullscreen = true;
-    frame.src = "https://www.youtube.com/embed/" + id + "?playsinline=1";
-    document.body.appendChild(frame);
-  }
-</script>
+  <iframe id="yt" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <script>
+    const p = new URLSearchParams(location.search);
+    const v = p.get('v');
+    const list = p.get('list');
+    const yt = document.getElementById('yt');
+    if (list && v) {
+      yt.src = 'https://www.youtube.com/embed/' + encodeURIComponent(v) + '?list=' + encodeURIComponent(list) + '&playsinline=1';
+    } else if (list) {
+      yt.src = 'https://www.youtube.com/embed/videoseries?list=' + encodeURIComponent(list) + '&playsinline=1';
+    } else if (v) {
+      yt.src = 'https://www.youtube.com/embed/' + encodeURIComponent(v) + '?playsinline=1';
+    }
+  </script>
 </body>
 </html>
